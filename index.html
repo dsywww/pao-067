@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#052b26"><meta name="description" content="一人一部手机，五颗骰子。摇一摇、按住偷看、喊开亮骰，支持 0 / 6 / 7 和叫 1 规则。"><title>吹大炮 · 067 大话骰</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse at 50% 43%,#136453,#053d34 45%,#03221f 95%);color:#fff2d3;font:16px system-ui,"PingFang SC",sans-serif;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body:after,.felt:after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h140v140H0z'/%3E%3C/svg%3E");opacity:.17;pointer-events:none;border-radius:inherit}
+body:after{position:fixed}#qr svg{display:block;margin:0 auto}#info{min-height:1.6em;line-height:1.55;font-variant-numeric:tabular-nums}#url{background:#fff;color:#15372d}#share p{text-align:center}button{font-family:inherit}
+main{margin:auto;max-width:680px;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:max(14px,env(safe-area-inset-top)) 16px max(22px,env(safe-area-inset-bottom));gap:12px}
+button{cursor:pointer;touch-action:manipulation;font:inherit;background:none;color:inherit;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0}
+button:active{transform:translateY(2px)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{display:flex;width:100%;align-items:center;gap:10px}
+header b{margin-right:auto;display:flex;align-items:center;gap:9px;letter-spacing:1px}
+header b svg{color:#f7cd83;transform:rotate(-14deg);width:26px;height:26px}
+header button,dialog form button{height:42px;min-width:42px;border:1px solid #ffedbc45;border-radius:24px;background:#041a1833}
+#invite{padding:0 14px;font-size:14px}
+h1{font:900 clamp(42px,7svh,68px)/1.2 "Songti SC","STSong",serif;letter-spacing:.14em;margin:0 -.14em 7px 0;color:#ffe5ac;text-shadow:0 3px #825629,0 6px 14px #002823}
+.sub{color:#edcc91;font-size:14px;letter-spacing:3px;display:flex;align-items:center;justify-content:center;gap:12px}
+.sub:before,.sub:after{content:"";width:56px;height:1px;background:linear-gradient(90deg,transparent,#e9bc6c)}
+.sub:after{transform:rotate(180deg)}
+#tray{width:min(89vw,48svh,460px);aspect-ratio:1;border-radius:50%;position:relative;background:linear-gradient(145deg,#fff0b4,#845424 29%,#fad98a 45%,#714112 73%,#efc678);box-shadow:0 3px 0 #82572e,0 8px 0 #362319,0 17px 24px #001712bb,inset 0 0 0 1px #fff4b777;margin:6px auto 12px}
+#tray:before,.felt,.felt:before,#lid{content:"";position:absolute;inset:1%;border-radius:50%}
+#tray:before{background:repeating-conic-gradient(#27160933 0 .4deg,transparent .4deg 1deg),linear-gradient(150deg,#714623,#f9dc92,#ae753c,#593012,#f1bf6a);box-shadow:inset 0 0 4px #3a190a}
+.felt{inset:4%;background:radial-gradient(#158165,#085540 70%);box-shadow:0 0 0 2px #ffdf8e,inset 0 6px 14px 6px #001e19}
+.felt:before{inset:6%;border:1px dashed #ffdf9859;outline:1px solid #ffdc932b;outline-offset:5px}
+#dice{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:8% 4%;align-content:center;justify-content:center;transform:translateY(2%)}
+.d{width:21%;aspect-ratio:1;border-radius:21%;display:grid;grid-template-columns:repeat(3,1fr);padding:3.1%;place-items:center;background:linear-gradient(145deg,#fff,#fff9e9 58%,#efdfc0);box-shadow:inset 1px 2px 2px white,inset -1px -2px 2px #c4aa81,0 4px #d3bb95,0 6px #a28b68,1px 10px 9px #001e16ad;transform:rotate(var(--a))}
+.d i{width:80%;aspect-ratio:1;border-radius:50%}
+i.on{background:#182225;box-shadow:inset 1px 2px 2px #0009,inset -1px -1px 2px #fff5,0 1px white}
+.red i.on{background:#cf231e}.one i.on{width:160%}
+#lid{inset:4%;display:grid;place-content:center;background:radial-gradient(#136651,#07392f);box-shadow:inset 0 0 22px #001810;color:#ebce96}
+#lid svg{width:50px;height:50px;margin:auto auto 10px}
+[hidden]{display:none!important}
+#info{font-weight:600;letter-spacing:1px;font-size:17px}
+#mode{color:#f6d596;font-size:14px;padding:7px 12px;border-radius:20px;border:1px solid #ffdf905e;min-height:38px}
+section{width:min(100%,370px);display:grid;gap:13px}
+.action{border-radius:19px;height:clamp(54px,8svh,70px);font-size:21px;font-weight:750;letter-spacing:2px;background:linear-gradient(#f65b42,#c22b20);border:1px solid #ffc692;box-shadow:inset 0 2px #ffffff38,0 5px #7c1b11,0 9px 18px #00191480;color:#fff8dc}
+.action svg{width:27px;height:27px}
+#peek{background:#ffebbc;color:#083a31;box-shadow:0 5px #ad8646;touch-action:none}
+#help{height:40px;color:#f3deb7;font-size:15px}
+dialog{color:#ffefcd;background:#093b33;border:1px solid #c9a662;border-radius:24px;padding:24px;width:min(90vw,390px);max-height:88svh;box-shadow:0 12px 60px #0007}
+dialog::backdrop{background:#001812bc}dialog form{float:right}h2{text-align:left;margin:4px 0 22px}p{text-align:left;line-height:1.65}strong{color:#ffd389}dialog button.action{width:100%;height:50px;font-size:17px;margin:6px 0}#qr svg{width:190px;height:190px;stroke:none;fill:black}input{width:100%;font:16px system-ui;padding:9px;border-radius:8px;border:0;user-select:text;-webkit-user-select:text}
+.rolling{animation:shake .14s linear infinite}@keyframes shake{25%{transform:translate(4%,-3%) rotate(8deg)}75%{transform:translate(-4%,3%) rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.rolling{animation:none}}
+@media(max-height:720px){main{gap:7px}#tray{width:min(84vw,43svh)}h1{font-size:37px}section{gap:9px}}
+</style>
+<svg style="display:none"><symbol id="die" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path stroke-width="3" d="M7 7h.1M17 7h.1M12 12h.1M7 17h.1M17 17h.1"/></symbol></svg>
+<main>
+<header><b><svg><use href="#die"/></svg>067 大话骰</b><button id="sound" aria-label="切换音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="wave" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><button id="invite"><svg viewBox="0 0 24 24"><path d="M5 12v8h14v-8M12 15V3m-5 5 5-5 5 5"/></svg>分享</button></header>
+<div><h1>吹大炮</h1><div class="sub">五骰局 ✦ 0 / 6 / 7</div></div>
+<div id="tray"><div class="felt"></div><div id="dice"></div><div id="lid" hidden><svg viewBox="0 0 24 24"><path d="M3 3l18 18M9 5Q16 3 22 12l-3 4M6 6l-4 6q7 10 15 6M10 10a3 3 0 0 0 4 4"/></svg>已盖盅</div></div>
+<div id="info">每人一部手机，摇出你的五颗骰子</div>
+<section><button class="action" id="roll"><svg><use href="#die"/></svg><span>摇一摇</span></button><button class="action" id="peek" hidden>按住偷看</button>
+<div><button id="mode" hidden></button> <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.1"/></svg>玩法说明</button></div></section>
+</main>
+<dialog id="rules"><form method="dialog"><button aria-label="关闭">✕</button></form><h2>吹大炮怎么玩</h2>
+<p>每人打开游戏，摇一次，按住偷看。轮流猜全桌共有多少颗某点数，比如“三个 4”。下家加数量，或数量不变加点数，也可以喊“开”。</p>
+<p><strong>0 · 散骰</strong>　五颗互不相同，整手算 0，不重摇。<br><strong>6 · 杂豹</strong>　用 1 补成五个同点，算 6 个。比如 1 1 3 3 3 算 6 个 3。<br><strong>7 · 纯豹</strong>　五颗同点算 7 个该点，包括五个 1。</p>
+<p>默认 1 可代替其他点，数 1 时只数实际的 1。有人叫过 1，大家点“1 百搭”切到“已叫 1”，本局 1 只算自己，杂豹失效。</p>
+<p>喊开后大家点“开盅”，把对应点数的数量相加。达到叫数，喊开的人输，否则最后叫骰的人输。起叫数量按桌上约定，输家下局先叫。</p></dialog>
+<dialog id="share"><form method="dialog"><button aria-label="关闭">✕</button></form><h2>邀请朋友</h2><div id="qr"><svg xmlns="http://www.w3.org/2000/svg" width="820" height="820" viewBox="0 0 41 41" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="white"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM16 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM35 4h1v1h-1zM36 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM36 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM33 7h1v1h-1zM34 7h1v1h-1zM36 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM34 8h1v1h-1zM36 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM30 9h1v1h-1zM36 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM33 10h1v1h-1zM34 10h1v1h-1zM35 10h1v1h-1zM36 10h1v1h-1zM13 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM25 11h1v1h-1zM28 11h1v1h-1zM5 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM34 12h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM25 13h1v1h-1zM27 13h1v1h-1zM29 13h1v1h-1zM33 13h1v1h-1zM34 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM15 14h1v1h-1zM18 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM30 15h1v1h-1zM35 15h1v1h-1zM36 15h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM26 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM31 16h1v1h-1zM32 16h1v1h-1zM33 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM28 17h1v1h-1zM34 17h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM33 18h1v1h-1zM35 18h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM25 19h1v1h-1zM26 19h1v1h-1zM27 19h1v1h-1zM29 19h1v1h-1zM30 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM30 20h1v1h-1zM32 20h1v1h-1zM35 20h1v1h-1zM6 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM33 21h1v1h-1zM34 21h1v1h-1zM35 21h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM22 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM33 22h1v1h-1zM5 23h1v1h-1zM11 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM35 23h1v1h-1zM36 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM24 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM33 24h1v1h-1zM4 25h1v1h-1zM5 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM26 25h1v1h-1zM29 25h1v1h-1zM34 25h1v1h-1zM35 25h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM29 26h1v1h-1zM32 26h1v1h-1zM35 26h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM15 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM28 27h1v1h-1zM35 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM35 28h1v1h-1zM36 28h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM35 29h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM20 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM33 30h1v1h-1zM35 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM16 31h1v1h-1zM18 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM35 31h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM15 32h1v1h-1zM19 32h1v1h-1zM20 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM26 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM35 32h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM7 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM22 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM25 33h1v1h-1zM27 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM32 33h1v1h-1zM33 33h1v1h-1zM35 33h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM7 34h1v1h-1zM8 34h1v1h-1zM10 34h1v1h-1zM13 34h1v1h-1zM15 34h1v1h-1zM18 34h1v1h-1zM19 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM22 34h1v1h-1zM24 34h1v1h-1zM25 34h1v1h-1zM26 34h1v1h-1zM27 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM31 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM12 35h1v1h-1zM15 35h1v1h-1zM17 35h1v1h-1zM19 35h1v1h-1zM20 35h1v1h-1zM21 35h1v1h-1zM25 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM30 35h1v1h-1zM33 35h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM7 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM10 36h1v1h-1zM13 36h1v1h-1zM16 36h1v1h-1zM19 36h1v1h-1zM22 36h1v1h-1zM23 36h1v1h-1zM25 36h1v1h-1zM26 36h1v1h-1zM28 36h1v1h-1zM36 36h1v1h-1z"/></svg></div><p>扫码各摇一盅，同桌口头叫骰。每人只看到自己的点数。</p><input readonly id="url"><button class="action" id="copy">复制链接</button><button id="send" style="padding:14px" hidden>系统分享</button></dialog>
+<script>
+const $=id=>document.getElementById(id),dice=$('dice'),roll=$('roll'),peek=$('peek'),mode=$('mode'),info=$('info')
+let hand=[],wild=true,state='ready',sound=true,ctx
+function counts(h,w){
+ const c=Array(7).fill(0)
+ for(let v of h)c[v]++
+ const distinct=new Set(h)
+ if(distinct.size===5)return c.fill(0)
+ if(distinct.size===1){c[h[0]]=7;return c}
+ if(w)for(let v=2;v<=6;v++){c[v]+=c[1];if(c[v]===5)c[v]=6}
+ return c
+}
+function draw(h){
+ dice.innerHTML=h.map((n,k)=>'<div class="d '+(n===1?'one red':n===4?'red':'')+'" style="--a:'+[-12,6,14,9,-10][k]+'deg">'+Array.from({length:9},(_,i)=>'<i class="'+(['','4','08','048','0268','02468','023568'][n].includes(i)?'on':'')+'"></i>').join('')+'</div>').join('')
+}
+function randomHand(){
+ const h=[],b=new Uint8Array(8)
+ while(h.length<5){crypto.getRandomValues(b);for(let v of b)if(v<252&&h.length<5)h.push(v%6+1)}
+ return h
+}
+function render(){
+ const hidden=state==='covered',looking=state==='looking',open=state==='open'
+ $('lid').hidden=!hidden;dice.hidden=hidden
+ peek.hidden=open;roll.hidden=false;roll.style.visibility=mode.style.visibility=looking?'hidden':'visible';mode.hidden=false
+ mode.textContent=wild?'1 百搭 ⇄':'已叫 1 ⇄'
+ roll.querySelector('span').textContent=open?'下一局 · 摇一摇':'开盅'
+ if(hidden){dice.replaceChildren();info.textContent='按住偷看，松手自动盖盅';return}
+ draw(hand)
+ const c=counts(hand,wild),max=Math.max(...c)
+ info.textContent=!max?'散骰 · 全部算 0':(max===7?'纯豹 · ':max===6?'杂豹 · ':'')+c.map((n,i)=>n?i+'点×'+n:'').filter(Boolean).join('  ')
+}
+function clickSound(){
+ if(!sound||!ctx)return
+ const osc=ctx.createOscillator(),gain=ctx.createGain(),t=ctx.currentTime
+ osc.type='triangle';osc.frequency.value=380+Math.random()*700
+ gain.gain.setValueAtTime(.32,t);gain.gain.exponentialRampToValueAtTime(.001,t+.055)
+ osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(t+.06)
+}
+function shake(){
+ state='rolling';wild=true;mode.hidden=true;roll.disabled=true;roll.querySelector('span').textContent='摇骰中…'
+ info.textContent='摇骰中…';dice.classList.add('rolling')
+ try{if(sound){ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}}catch{}
+ let tick=0
+ const timer=setInterval(()=>{
+ draw(randomHand());clickSound()
+ if(++tick===10){clearInterval(timer);dice.classList.remove('rolling');hand=randomHand();state='covered';roll.disabled=false;render();navigator.vibrate?.(35)}
+ },70)
+}
+roll.onclick=()=>{if(state==='covered'){state='open';render()}else if(state==='ready'||state==='open')shake()}
+mode.onclick=()=>{wild=!wild;render()}
+function show(){if(state==='covered'){state='looking';render()}}
+function cover(){if(state==='looking'){state='covered';render()}}
+peek.onpointerdown=e=>{if(e.isPrimary){peek.setPointerCapture(e.pointerId);show()}}
+for(let event of ['pointerup','pointercancel','lostpointercapture','blur'])peek.addEventListener(event,cover)
+peek.oncontextmenu=e=>e.preventDefault()
+peek.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();show()}}
+peek.onkeyup=cover
+window.addEventListener('blur',cover);document.addEventListener('visibilitychange',cover)
+$('sound').onclick=()=>{sound=!sound;$('wave').setAttribute('d',sound?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6');clickSound()}
+$('help').onclick=()=>{cover();$('rules').showModal()}
+const link='https://dsywww.github.io/pao-067/'
+$('invite').onclick=()=>{cover();$('url').value=link;$('copy').textContent='复制链接';$('send').hidden=!navigator.share;$('share').showModal()}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);$('copy').textContent='链接已复制'}catch{const box=$('url');box.focus();box.select();box.setSelectionRange(0,link.length);let ok=false;try{ok=document.execCommand('copy')}catch{}$('copy').textContent=ok?'链接已复制':'长按上方链接复制'}}
+$('send').onclick=()=>navigator.share({title:document.title,url:link}).catch(()=>{})
+draw([4,1,6,5,3])
+</script></html>
